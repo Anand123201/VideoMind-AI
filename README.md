@@ -22,36 +22,9 @@ Users can ask questions about YouTube videos in English or Hindi and receive ans
 
 The application follows a Retrieval-Augmented Generation architecture with two main workflows: document indexing and question answering.
 
-### Architecture Diagram
+The following diagram illustrates the complete VideoMind-AI workflow, including video indexing, question retrieval, answer generation, and LLM fallback.
 
-```mermaid
-## System Architecture
-
-The following diagram illustrates the video indexing, retrieval, and answer generation workflows.
-
-```mermaid
-flowchart TB
-    A["YouTube Video URL"] --> B["Transcript Extraction"]
-    B --> C["Transcript Cleaning"]
-    C --> D["Text Chunking"]
-    D --> E["Gemini Embeddings"]
-    E --> F["FAISS Vector Store"]
-    F --> G[("Local Cache")]
-
-    H["User Question"] --> I["Query Processing"]
-    I --> J["Query Rewriting (Optional)"]
-    J --> K["Retriever"]
-    G --> K
-    K --> L["MMR / Semantic Retrieval"]
-    L --> M["Relevant Chunks"]
-    M --> N["Context Construction"]
-    N --> O["Groq LLM"]
-    O --> P{"Rate Limit?"}
-    P -->|No| Q["Grounded Answer"]
-    P -->|Yes| R["Gemini Fallback"]
-    R --> Q
-    Q --> S["Answer with Timestamps"]
-
+![VideoMind-AI Architecture](assets/videomind-ai-architecture.png)
 ### Workflow Explanation
 
 **1. Transcript Ingestion**
