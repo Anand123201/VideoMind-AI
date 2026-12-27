@@ -1,0 +1,25 @@
+
+streamlit>=1.36
+python-dotenv>=1.0
+
+# LangChain
+langchain>=0.3
+langchain-community>=0.3
+langchain-core>=0.3
+langchain-text-splitters>=0.3
+langchain-google-genai>=2.0
+langchain-groq>=1.2
+
+# YouTube transcript
+youtube-transcript-api>=1.2
+yt-dlp>=2025.1.0
+
+# Google Gemini
+google-genai>=1.0.0
+
+# Vector database and retrieval
+faiss-cpu>=1.8
+rank-bm25>=0.2.2
+
+# RAG evaluation
+ragas>=0.4,<0.5
